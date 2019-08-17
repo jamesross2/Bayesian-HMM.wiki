@@ -85,7 +85,7 @@ g.map(sns.distplot, 'value')
 g.add_legend()
 plt.show()
 ```
-![Hyperparameter posteriors](outputs/plot_hyperparameters.png)
+![Hyperparameter posteriors](https://raw.githubusercontent.com/jamesross2/Bayesian-HMM/master/outputs/plot_hyperparameters.png)
 
 
 ## 
