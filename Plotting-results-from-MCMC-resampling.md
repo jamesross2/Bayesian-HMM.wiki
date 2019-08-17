@@ -47,7 +47,7 @@ p_initial = {k: v / sum(p_initial_map.values()) for k, v in p_initial_map.items(
 sns.barplot(x=list(p_initial.keys()), y=list(p_initial.values()))
 plt.show()
 ```
-![MAP initial probabilities](outputs/plot_p_initial.png)
+![MAP initial probabilities](/outputs/plot_p_initial.png)
 
 ## Plot marginalised posterior estimates
 
