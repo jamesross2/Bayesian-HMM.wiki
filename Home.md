@@ -49,6 +49,7 @@ plt.show()
 ```
 ![MAP initial probabilities](https://raw.githubusercontent.com/jamesross2/Bayesian-HMM/master/outputs/plot_p_initial.png)
 
+
 ## Plot marginalised posterior estimates
 
 Another common step is to look at distributions of individual variables from the posterior distribution. This could be further advanced by producing pairwise densities or partial dependence plots.
@@ -86,3 +87,61 @@ g.add_legend()
 plt.show()
 ```
 ![Hyperparameter posteriors](https://raw.githubusercontent.com/jamesross2/Bayesian-HMM/master/outputs/plot_hyperparameters.png)
+
+
+## Current state parameters
+
+At any time, we can also inspect the parameters of the current system. These can be captured by accessing the attributes of the model object, but we can also print them conveniently using the HMM methods.
+
+```python
+hmm.print_probabilities()
+```
+
+```
+╔═════╦═══════╗
+║ S_i ║ Y_0   ║
+╠═════╬═══════╣
+║ r   ║ 0.04  ║
+║ a   ║ 0.002 ║
+║ c   ║ 0.004 ║
+║ n   ║ 0.884 ║
+║ d   ║ 0.02  ║
+║ b   ║ 0.002 ║
+║ p   ║ 0.026 ║
+║ q   ║ 0.01  ║
+║ k   ║ 0.012 ║
+║ h   ║ 0.0   ║
+╚═════╩═══════╝
+
+
+╔Emission probabilities═════╦═══════╦═══════╦═══════╦═══════╗
+║ S_i \ E_j ║ 0     ║ 1     ║ 2     ║ 3     ║ 4     ║ 5     ║
+╠═══════════╬═══════╬═══════╬═══════╬═══════╬═══════╬═══════╣
+║         r ║ 0.0   ║ 0.0   ║ 0.0   ║ 0.0   ║ 0.999 ║ 0.0   ║
+║         a ║ 0.001 ║ 0.001 ║ 0.0   ║ 0.997 ║ 0.001 ║ 0.0   ║
+║         c ║ 0.0   ║ 0.001 ║ 0.998 ║ 0.0   ║ 0.001 ║ 0.0   ║
+║         n ║ 0.999 ║ 0.0   ║ 0.0   ║ 0.0   ║ 0.001 ║ 0.0   ║
+║         d ║ 0.0   ║ 1.0   ║ 0.0   ║ 0.0   ║ 0.0   ║ 0.0   ║
+║         b ║ 0.002 ║ 0.001 ║ 0.997 ║ 0.0   ║ 0.0   ║ 0.0   ║
+║         p ║ 0.0   ║ 0.0   ║ 0.001 ║ 0.998 ║ 0.001 ║ 0.0   ║
+║         q ║ 0.0   ║ 0.001 ║ 0.001 ║ 0.001 ║ 0.0   ║ 0.996 ║
+║         k ║ 0.0   ║ 0.002 ║ 0.001 ║ 0.0   ║ 0.997 ║ 0.0   ║
+║         h ║ 0.0   ║ 0.997 ║ 0.0   ║ 0.0   ║ 0.001 ║ 0.002 ║
+╚═══════════╩═══════╩═══════╩═══════╩═══════╩═══════╩═══════╝
+
+
+╔Transition probabilities═══╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╦═══════╗
+║ S_i \ E_j ║ r     ║ a     ║ c     ║ n     ║ d     ║ b     ║ p     ║ q     ║ k     ║ h     ║
+╠═══════════╬═══════╬═══════╬═══════╬═══════╬═══════╬═══════╬═══════╬═══════╬═══════╬═══════╣
+║         r ║ 0.001 ║ 0.002 ║ 0.0   ║ 0.001 ║ 0.0   ║ 0.002 ║ 0.001 ║ 0.988 ║ 0.004 ║ 0.0   ║
+║         a ║ 0.993 ║ 0.0   ║ 0.0   ║ 0.002 ║ 0.001 ║ 0.0   ║ 0.0   ║ 0.001 ║ 0.001 ║ 0.0   ║
+║         c ║ 0.0   ║ 0.991 ║ 0.001 ║ 0.002 ║ 0.001 ║ 0.001 ║ 0.0   ║ 0.0   ║ 0.002 ║ 0.001 ║
+║         n ║ 0.002 ║ 0.001 ║ 0.001 ║ 0.0   ║ 0.993 ║ 0.0   ║ 0.0   ║ 0.0   ║ 0.001 ║ 0.0   ║
+║         d ║ 0.0   ║ 0.001 ║ 0.997 ║ 0.0   ║ 0.0   ║ 0.0   ║ 0.001 ║ 0.0   ║ 0.0   ║ 0.0   ║
+║         b ║ 0.0   ║ 0.003 ║ 0.0   ║ 0.002 ║ 0.0   ║ 0.002 ║ 0.003 ║ 0.0   ║ 0.0   ║ 0.99  ║
+║         p ║ 0.001 ║ 0.001 ║ 0.0   ║ 0.0   ║ 0.0   ║ 0.997 ║ 0.0   ║ 0.0   ║ 0.001 ║ 0.0   ║
+║         q ║ 0.0   ║ 0.001 ║ 0.0   ║ 0.001 ║ 0.001 ║ 0.0   ║ 0.001 ║ 0.001 ║ 0.992 ║ 0.002 ║
+║         k ║ 0.0   ║ 0.001 ║ 0.0   ║ 0.001 ║ 0.0   ║ 0.001 ║ 0.991 ║ 0.003 ║ 0.002 ║ 0.001 ║
+║         h ║ 0.001 ║ 0.001 ║ 0.002 ║ 0.992 ║ 0.0   ║ 0.0   ║ 0.001 ║ 0.001 ║ 0.0   ║ 0.001 ║
+╚═══════════╩═══════╩═══════╩═══════╩═══════╩═══════╩═══════╩═══════╩═══════╩═══════╩═══════╝
+```
